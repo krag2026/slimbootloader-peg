@@ -1,0 +1,25 @@
+## @file
+#
+#  Copyright (c) 2020, Intel Corporation. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+##
+
+[Defines]
+  INF_VERSION          = 0x00010005
+  BASE_NAME            = Microcode
+  FILE_GUID            = 197DB236-F856-4924-90F8-CDF12FB875F3
+  MODULE_TYPE          = USER_DEFINED
+  VERSION_STRING       = 1.0
+
+[Sources]
+  m_e0_b06a2_00004129.mcb  # RPL-P J0
+  m_80_906a3_00000435.mcb  # ADL-PS
+[UserExtensions.SBL."CloneRepo"]
+  REPO   = https://github.com/slimbootloader/firmwareblob.git
+  COMMIT = 5faae07e9eaea9ab1ebaa0c790eeac1cc9ef9e46
+
+[UserExtensions.SBL."CopyList"]
+  Microcode/RaptorLake/m_e0_b06a2_00004129.pdb  : Silicon/RaptorlakePkg/Rplps/Microcode/m_e0_b06a2_00004129.mcb
+  Microcode/AlderLake/m_80_906a3_00000435.pdb   : Silicon/RaptorlakePkg/Rplps/Microcode/m_80_906a3_00000435.mcb

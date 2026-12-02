@@ -1,0 +1,17 @@
+.*/
+!.azurepipelines/
+*.log
+*.pyc
+Platform.dsc
+ConfigDataBlob.h
+ConfigDataDynamic.h
+ConfigDataStruct.h
+ConfigDataCommonStruct.h
+ResetVector.*.raw
+/Outputs
+/Build
+/Conf
+/PayloadPkg/PayloadBins
+/PayloadPkg/Library/UiSetupLib/UiDescData.h
+PayloadModPkg
+*Identifier*

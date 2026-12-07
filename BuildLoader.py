@@ -163,7 +163,7 @@ class BaseBoard(object):
         self.HAVE_VBT_BIN          = 0
         self.HAVE_FIT_TABLE        = 0
         self.HAVE_VERIFIED_BOOT    = 0
-        self.HAVE_MEASURED_BOOT    = 0
+        self.HAVE_MEASURED_BOOT    = 1
         self.HAVE_FSP_BIN          = 1
         self.HAVE_ACPI_TABLE       = 1
         self.HAVE_PSD_TABLE        = 0

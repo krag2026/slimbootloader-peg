@@ -26,15 +26,17 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   {GPIO_VER4_S_GPP_C5,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // GPIO Automation (Rework), Strap
 
   // LAN Power enable
-  {GPIO_VER4_S_GPP_R20,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // LAN Power enable
+  //{GPIO_VER4_S_GPP_R20,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // LAN Power enable
 
   // M.2 Key-E Slot for WiFi/BT
+  /*
   {GPIO_VER4_S_GPP_B2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot WiFi Wake -> UART_BT_WAKE_N
   {GPIO_VER4_S_GPP_B3,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot BT RF Kill
   {GPIO_VER4_S_GPP_B19,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot WiFi RF Kill
   {GPIO_VER4_S_GPP_G6,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutDefault,  GpioIntDefault,          GpioHostDeepReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi -> CNVI_EN_N
   {GPIO_VER4_S_GPP_H2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioResumeReset,    GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot for WiFi Wake
   {GPIO_VER4_S_GPP_H17,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi Reset
+  */
 
   // HBR SSD
   {GPIO_VER4_S_GPP_F18,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // HBR SSD Reset
@@ -88,12 +90,14 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   {GPIO_VER4_S_GPP_E21,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioResetDefault,   GpioTermNone}},                      // DG_BSSB_SBU_MUX_OE
 
   // TPM module
-  {GPIO_VER4_S_GPP_F17,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // TPM module MIPI60 (Rework)
+  //{GPIO_VER4_S_GPP_F17,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // TPM module MIPI60 (Rework)
+  {GPIO_VER4_S_GPP_F17, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirInInv, GpioOutDefault, GpioIntLevel | GpioIntApic, GpioResetDefault, GpioTermWpu20K}},
+
 
   // Touch panel
   {GPIO_VER4_S_GPP_D22,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone, GpioPadUnlock}}, // GPP_D_22_UART3_RTSB_THC1_SPI2_RST_N
   {GPIO_VER4_S_GPP_D23,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntApic, GpioResumeReset,    GpioTermNone, GpioPadUnlock}}, // GPP_D_23_UART3_CTSB_THC1_SPI2_INT_N
-  {GPIO_VER4_S_GPP_R21,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                // Touch panel power enable
+  //{GPIO_VER4_S_GPP_R21,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                // Touch panel power enable
 
   // PCIe Aux Power Enable
   {GPIO_VER4_S_GPP_I0,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioResumeReset,    GpioTermNone}}, // PEG_PCIE_SLOT_AUXPWR_EN

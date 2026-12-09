@@ -276,7 +276,12 @@ AddEventTCGLog (
   CopyMem (Loc, & (EventHdr->EventSize), sizeof (EventHdr->EventSize));
   Loc += sizeof (EventHdr->EventSize);
 
-  CopyMem (Loc, EventData, EventHdr->EventSize);
+  //CopyMem (Loc, EventData, EventHdr->EventSize);
+  DEBUG ((DEBUG_INFO, "AddEventTCGLog: EventData=0x%p, EventSize=0x%X\n", EventData, EventHdr->EventSize));
+  if ((EventData != NULL) && (EventHdr->EventSize > 0) && (EventHdr->EventSize < 0x1000)) {
+    CopyMem (Loc, EventData, EventHdr->EventSize);
+  }
+
 
   return;
 }

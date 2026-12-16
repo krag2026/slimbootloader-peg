@@ -11,12 +11,29 @@
 #include <GpioPinsVer2Lp.h>
 #include <GpioConfig.h>
 
+// PLATFORM_ID_RPL_S_UATX_DDR5_UDIMM
+GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsuATXDdr5UDimmRvp[] =
+{
+  //uATX PEG SLOT 1
+  {GPIO_VER4_S_GPP_F4,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,     GpioOutHigh,      GpioIntDefault,           GpioResetDefault,   GpioTermNone }}, //PEG_SLOT_PWREN
+  {GPIO_VER4_S_GPP_E2,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,     GpioOutHigh,      GpioIntDefault,          GpioPlatformReset,  GpioTermNone }}, //CPU PEG Slot1 Reset
+
+  {GPIO_VER4_S_GPP_E6,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutHigh,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // PEG SLOT_1 Wake
+  {GPIO_VER4_S_GPP_F7,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutLow,      GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // PEG_SLOT_DGPU_SEL_N, MIPI60 (Rework)
+  {GPIO_VER4_S_GPP_F9,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirInInv,   GpioOutHigh,  GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // PEG_SLOT_DGPU_PWR_OK, MIPI60 (Rework)
+
+  //Display HDMI ports
+  {GPIO_VER4_S_GPP_R20,   {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                //DDPA_CTRLCLK
+  {GPIO_VER4_S_GPP_R21,   {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                //DDPA_CTRLDATA
+
+};
+
 // PLATFORM_ID_TEST_S_DDR5_UDIMM_RVP
 GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRvp[] =
 {
   // Codec
   {GPIO_VER4_S_GPP_F23,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioPlatformReset,  GpioTermNone, GpioPadConfigUnlock}}, // Codec Interrupt
-  {GPIO_VER4_S_GPP_R10,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // Codec Power enable
+  {GPIO_VER4_S_GPP_R10,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDis,          GpioPlatformReset,  GpioTermNone}},                      // Codec Power enable
 
   // EC
   {GPIO_VER4_S_GPP_B4,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutDefault,  GpioIntEdge,             GpioPlatformReset,  GpioTermNone}}, // EC SMI
@@ -26,16 +43,16 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   {GPIO_VER4_S_GPP_C5,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // GPIO Automation (Rework), Strap
 
   // LAN Power enable
-  {GPIO_VER4_S_GPP_R20,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // LAN Power enable
+  //{GPIO_VER4_S_GPP_R20,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // LAN Power enable
 
   // M.2 Key-E Slot for WiFi/BT
-  {GPIO_VER4_S_GPP_B2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot WiFi Wake -> UART_BT_WAKE_N
-  {GPIO_VER4_S_GPP_B3,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot BT RF Kill
-  {GPIO_VER4_S_GPP_B19,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot WiFi RF Kill
-  {GPIO_VER4_S_GPP_G6,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutDefault,  GpioIntDefault,          GpioHostDeepReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi -> CNVI_EN_N
-  {GPIO_VER4_S_GPP_H2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioResumeReset,    GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot for WiFi Wake
-  {GPIO_VER4_S_GPP_H17,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi Reset
-
+  //{GPIO_VER4_S_GPP_B2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot WiFi Wake -> UART_BT_WAKE_N
+  //{GPIO_VER4_S_GPP_B3,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot BT RF Kill
+  //{GPIO_VER4_S_GPP_B19,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot WiFi RF Kill
+  //{GPIO_VER4_S_GPP_G6,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutDefault,  GpioIntDefault,          GpioHostDeepReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi -> CNVI_EN_N
+  //{GPIO_VER4_S_GPP_H2,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioResumeReset,    GpioTermNone, GpioPadConfigUnlock}}, // M.2 Key-E slot for WiFi Wake
+  //{GPIO_VER4_S_GPP_H17,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // M.2 Key-E slot for WiFi Reset
+   
   // HBR SSD
   {GPIO_VER4_S_GPP_F18,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // HBR SSD Reset
   {GPIO_VER4_S_GPP_H13,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // VAL_CPU_SSD_FULL_PWR_OFF_N
@@ -67,15 +84,15 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   {GPIO_VER4_S_GPP_R11,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}}, // SATA Direct power enable
 
   // Thunderbolt
-  {GPIO_VER4_S_GPP_G0,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutLow,      GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // Thunderbolt FRC_PWR
+  //{GPIO_VER4_S_GPP_G0,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutLow,      GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // Thunderbolt FRC_PWR
 //{GPIO_VER4_S_GPP_G1,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioHostDeepReset,  GpioTermNone}},                      // Thunderbolt CIO_PWR_EN, moved to EarlyPreMem
-  {GPIO_VER4_S_GPP_G7,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutDefault,  GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // Thunderbolt
-  {GPIO_VER4_S_GPP_E3,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioResetDefault,   GpioTermNone, GpioPadConfigUnlock}}, // TBT_PLUG_EVENT_N
+  //{GPIO_VER4_S_GPP_G7,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,      GpioOutDefault,  GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // Thunderbolt
+  //{GPIO_VER4_S_GPP_E3,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioResetDefault,   GpioTermNone, GpioPadConfigUnlock}}, // TBT_PLUG_EVENT_N
 //{GPIO_VER4_S_GPP_E7,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                      // GPIO_TBT_RST_N, moved to PreMem
 //{GPIO_VER4_S_GPP_F5,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioHostDeepReset,  GpioTermNone}},                      // TBT_RTD3_PWR_EN, moved to EarlyPreMem
-  {GPIO_VER4_S_GPP_F8,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // TBT_GPIO_WAKE_N
-  {GPIO_VER4_S_GPP_G5,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutLow,      GpioIntDefault,          GpioResetDefault,   GpioTermNone}},                      // TBT_USB_FRC_PWR
-
+  //{GPIO_VER4_S_GPP_F8,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}}, // TBT_GPIO_WAKE_N
+  //{GPIO_VER4_S_GPP_G5,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutLow,      GpioIntDefault,          GpioResetDefault,   GpioTermNone}},                      // TBT_USB_FRC_PWR
+  
   // DP Retimer
   {GPIO_VER4_S_GPP_D13,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // DP_RP_EN (rework)
 
@@ -93,7 +110,7 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   // Touch panel
   {GPIO_VER4_S_GPP_D22,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone, GpioPadUnlock}}, // GPP_D_22_UART3_RTSB_THC1_SPI2_RST_N
   {GPIO_VER4_S_GPP_D23,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirInInv,   GpioOutDefault,  GpioIntEdge|GpioIntApic, GpioResumeReset,    GpioTermNone, GpioPadUnlock}}, // GPP_D_23_UART3_CTSB_THC1_SPI2_INT_N
-  {GPIO_VER4_S_GPP_R21,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                // Touch panel power enable
+  //{GPIO_VER4_S_GPP_R21,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                // Touch panel power enable
 
   // PCIe Aux Power Enable
   {GPIO_VER4_S_GPP_I0,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioResumeReset,    GpioTermNone}}, // PEG_PCIE_SLOT_AUXPWR_EN
@@ -121,19 +138,23 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTablePostMemTestsDdr5UDimmRv
   {GPIO_VER4_S_GPP_H14,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirInInv,   GpioOutDefault,  GpioIntEdge,             GpioPlatformReset,  GpioTermNone}}, // VOL_UP
 
   // Not used
-  {GPIO_VER4_S_GPD0,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
-  {GPIO_VER4_S_GPD1,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
-  {GPIO_VER4_S_GPD7,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
-  {GPIO_VER4_S_GPD12,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
-  {GPIO_VER4_S_GPP_A14,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
-  {GPIO_VER4_S_GPP_B23,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
-  {GPIO_VER4_S_GPP_C2,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
-  {GPIO_VER4_S_GPP_D3,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // GFX_DETECT_STRAP
-  {GPIO_VER4_S_GPP_D14,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
-  {GPIO_VER4_S_GPP_F10,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, MIPI60 (Rework)
-  {GPIO_VER4_S_GPP_H12,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
-  {GPIO_VER4_S_GPP_H18,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
-  {GPIO_VER4_S_GPP_J9,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPD0,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPD1,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPD7,      {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
+  //{GPIO_VER4_S_GPD12,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPP_A14,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPP_B23,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
+ // {GPIO_VER4_S_GPP_C2,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
+  //{GPIO_VER4_S_GPP_D3,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // GFX_DETECT_STRAP
+  //{GPIO_VER4_S_GPP_D14,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  //{GPIO_VER4_S_GPP_F10,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, MIPI60 (Rework)
+  //{GPIO_VER4_S_GPP_H12,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
+  //{GPIO_VER4_S_GPP_H18,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ, strap
+  //{GPIO_VER4_S_GPP_J9,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,    GpioOutDefault,  GpioIntDefault,          GpioResetDefault,   GpioTermNone}}, // HiZ
+  
+  //Display HDMI ports
+  {GPIO_VER4_S_GPP_R20,   {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                //DDPA_CTRLCLK
+  {GPIO_VER4_S_GPP_R21,   {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,     GpioOutHigh,     GpioIntDefault,          GpioPlatformReset,  GpioTermNone}},                //DDPA_CTRLDATA
 
 };
 
